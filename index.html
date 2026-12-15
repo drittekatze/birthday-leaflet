@@ -37,7 +37,6 @@
     position: relative;
   }
 
-  /* ===== СВІТЛА ТЕМА ===== */
   body.light {
     background:
       radial-gradient(ellipse at 20% 10%, #ffd1dc 0%, transparent 45%),
@@ -58,7 +57,6 @@
   body.light .divider { background: linear-gradient(90deg, transparent, #b8860b, transparent); }
   body.light .ray { background: linear-gradient(to bottom, transparent, rgba(200,150,100,0.4), transparent); }
 
-  /* ===== ПРОМЕНІ ===== */
   .rays { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.5; }
   .ray {
     position: absolute; top: -20%; width: 2px; height: 140%;
@@ -71,12 +69,10 @@
     100% { transform: rotate(8deg)  scaleY(1.15); opacity: 0.85; }
   }
 
-  /* ===== CANVAS ===== */
   #dust      { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
   #particles { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
   #confetti  { position: fixed; inset: 0; z-index: 99; pointer-events: none; }
 
-  /* ===== СВІТІННЯ ===== */
   #glow {
     position: fixed; width: 360px; height: 360px; border-radius: 50%;
     background: radial-gradient(circle, rgba(255,140,190,0.4), rgba(180,130,255,0.15) 40%, transparent 70%);
@@ -86,7 +82,6 @@
     mix-blend-mode: screen;
   }
 
-  /* ===== КАРТКА ===== */
   .card {
     position: relative; z-index: 10; width: 100%; max-width: 440px;
     padding: 44px 28px 36px; border-radius: 32px;
@@ -105,7 +100,6 @@
     color: #e8c67a; margin-bottom: 8px;
   }
 
-  /* ===== ФОТО ===== */
   .photo-wrap {
     position: relative;
     width: 110px; height: 110px;
@@ -130,7 +124,6 @@
     50%      { background-position: 100% 50%; }
   }
 
-  /* ===== ЧИСЛО ===== */
   .number {
     font-family: 'Cormorant Garamond', serif;
     font-size: 120px; font-weight: 700; line-height: 0.85; letter-spacing: -6px;
@@ -166,7 +159,6 @@
     font-style: italic; font-size: 19px; color: #e8c67a;
   }
 
-  /* ===== КНОПКА ===== */
   .btn-wrap { position: relative; display: inline-block; margin-top: 28px; }
   .btn-wrap::before {
     content: ""; position: absolute; inset: -8px; border-radius: 999px;
@@ -206,7 +198,6 @@
   }
   .btn:active { transform: scale(0.94); }
 
-  /* ===== ДОДАТКОВІ КНОПКИ ===== */
   .actions {
     display: flex;
     justify-content: center;
@@ -233,7 +224,6 @@
     border-color: rgba(184,134,11,0.4);
   }
 
-  /* ===== ПРИХОВАНЕ ПИСЬМО ===== */
   .letter {
     max-height: 0;
     overflow: hidden;
@@ -262,7 +252,6 @@
     color: #8b6914;
   }
 
-  /* ===== ПЛАВАЮЧІ КНОПКИ ТЕМИ ТА ЗВУКУ ===== */
   .theme-toggle, .audio-toggle {
     position: fixed;
     top: 16px;
@@ -292,7 +281,6 @@
     border-color: rgba(184,134,11,0.3);
   }
 
-  /* ===== ПЕРСОНАЛЬНЕ ІМ'Я ===== */
   .name-highlight {
     color: #ffd98a;
     font-weight: 700;
@@ -348,7 +336,6 @@
     </div>
   </main>
 
-  <!-- Аудіо: якщо файл music.mp3 лежить у корені репо — заграє він -->
   <audio id="bgAudio" loop preload="auto">
     <source src="./music.mp3" type="audio/mpeg">
   </audio>
@@ -356,16 +343,11 @@
 <script>
   'use strict';
 
-  /* ============================================================
-     УТИЛІТИ
-  ============================================================ */
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rand = (min, max) => Math.random() * (max - min) + min;
   const COLORS = ['#ff8fb1', '#c084fc', '#ffd98a', '#7dd3fc', '#86efac', '#fda4af', '#ffffff', '#ffb347'];
 
-  /* ============================================================
-     1. ПЕРСОНАЛІЗАЦІЯ ІМ'ЯМ З URL
-  ============================================================ */
+  /* 1. Ім'я з URL */
   const params = new URLSearchParams(location.search);
   const name = params.get('name');
   if (name && name.trim().length > 0 && name.length < 40) {
@@ -375,9 +357,7 @@
     document.title = `З днем народження, ${safeName} ✨`;
   }
 
-  /* ============================================================
-     2. ФОТО З URL (?photo=...)
-  ============================================================ */
+  /* 2. Фото з URL */
   const photoUrl = params.get('photo');
   if (photoUrl && photoUrl.trim()) {
     const photoWrap = document.getElementById('photoWrap');
@@ -387,9 +367,7 @@
     photoEl.onload = () => { photoWrap.style.display = 'block'; };
   }
 
-  /* ============================================================
-     3. ТЕМА (темна/світла)
-  ============================================================ */
+  /* 3. Тема */
   const themeToggle = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('bday-theme');
   if (savedTheme === 'light') {
@@ -403,9 +381,7 @@
     localStorage.setItem('bday-theme', isLight ? 'light' : 'dark');
   });
 
-  /* ============================================================
-     4. СВІТЛОВІ ПРОМЕНІ
-  ============================================================ */
+  /* 4. Промені */
   const rays = document.getElementById('rays');
   for (let i = 0; i < 7; i++) {
     const r = document.createElement('span');
@@ -416,9 +392,7 @@
     rays.appendChild(r);
   }
 
-  /* ============================================================
-     5. ЗОЛОТА ПИЛЮКА
-  ============================================================ */
+  /* 5. Золота пилюка */
   const dustCanvas = document.getElementById('dust');
   const dctx = dustCanvas.getContext('2d');
   let dust = [];
@@ -429,19 +403,13 @@
     dustCanvas.style.width  = innerWidth  + 'px';
     dustCanvas.style.height = innerHeight + 'px';
     dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     dust = [];
     const N = Math.floor((innerWidth * innerHeight) / 14000);
     for (let i = 0; i < N; i++) {
       dust.push({
-        x: rand(0, innerWidth),
-        y: rand(0, innerHeight),
-        r: rand(0.4, 1.8),
-        vx: rand(-0.15, 0.15),
-        vy: rand(-0.35, -0.08),
-        a: rand(0, Math.PI * 2),
-        speed: rand(0.008, 0.025),
-        hue: rand(30, 60),
+        x: rand(0, innerWidth), y: rand(0, innerHeight),
+        r: rand(0.4, 1.8), vx: rand(-0.15, 0.15), vy: rand(-0.35, -0.08),
+        a: rand(0, Math.PI * 2), speed: rand(0.008, 0.025), hue: rand(30, 60),
       });
     }
   }
@@ -454,7 +422,6 @@
       if (p.y < -10) { p.y = innerHeight + 10; p.x = rand(0, innerWidth); }
       if (p.x < -10) p.x = innerWidth + 10;
       if (p.x > innerWidth + 10) p.x = -10;
-
       const alpha = 0.25 + Math.abs(Math.sin(p.a)) * 0.7;
       dctx.beginPath();
       dctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -468,9 +435,7 @@
   }
   drawDust();
 
-  /* ============================================================
-     6. ЗІРКИ-ЧАСТИНКИ
-  ============================================================ */
+  /* 6. Зірки-частинки */
   const pCanvas = document.getElementById('particles');
   const pctx = pCanvas.getContext('2d');
   let particles = [];
@@ -481,18 +446,13 @@
     pCanvas.style.width  = innerWidth  + 'px';
     pCanvas.style.height = innerHeight + 'px';
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     particles = [];
     const N = Math.floor((innerWidth * innerHeight) / 22000);
     for (let i = 0; i < N; i++) {
       particles.push({
-        x: rand(0, innerWidth),
-        y: rand(0, innerHeight),
-        r: rand(0.6, 2),
-        vx: rand(-0.3, 0.3),
-        vy: rand(-0.3, 0.3),
-        tw: rand(0, Math.PI * 2),
-        twSpeed: rand(0.02, 0.06),
+        x: rand(0, innerWidth), y: rand(0, innerHeight),
+        r: rand(0.6, 2), vx: rand(-0.3, 0.3), vy: rand(-0.3, 0.3),
+        tw: rand(0, Math.PI * 2), twSpeed: rand(0.02, 0.06),
       });
     }
   }
@@ -506,7 +466,6 @@
       if (p.x > innerWidth) p.x = 0;
       if (p.y < 0) p.y = innerHeight;
       if (p.y > innerHeight) p.y = 0;
-
       const alpha = 0.3 + Math.abs(Math.sin(p.tw)) * 0.7;
       pctx.beginPath();
       pctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -520,9 +479,7 @@
   }
   drawParticles();
 
-  /* ============================================================
-     7. КОНФЕТТІ З СЕРДЕЧКАМИ
-  ============================================================ */
+  /* 7. Конфеті */
   const cCanvas = document.getElementById('confetti');
   const cctx = cCanvas.getContext('2d');
   let pieces = [];
@@ -577,64 +534,45 @@
   function loopConfetti() {
     cctx.clearRect(0, 0, innerWidth, innerHeight);
     pieces = pieces.filter(p => p.life > 0 && p.y < innerHeight + 80);
-
     for (const p of pieces) {
       p.x += p.vx; p.y += p.vy;
       p.vy += 0.25; p.vx *= 0.99;
       p.rot += p.vr; p.life -= 0.0065;
-
       cctx.save();
       cctx.translate(p.x, p.y);
       cctx.rotate(p.rot);
       cctx.globalAlpha = Math.max(p.life, 0);
       cctx.fillStyle = p.color;
-
-      if (p.glow) {
-        cctx.shadowBlur = 14;
-        cctx.shadowColor = p.color;
-      }
-
-      if (p.shape === 'heart') {
-        drawHeart(0, 0, p.size * 1.6);
-      } else {
-        cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.8);
-      }
+      if (p.glow) { cctx.shadowBlur = 14; cctx.shadowColor = p.color; }
+      if (p.shape === 'heart') drawHeart(0, 0, p.size * 1.6);
+      else cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.8);
       cctx.restore();
     }
     requestAnimationFrame(loopConfetti);
   }
   loopConfetti();
 
-  /* ============================================================
-     8. АВТО-САЛЮТ
-  ============================================================ */
-  setTimeout(() => burst(80), 600);
-  setTimeout(() => burst(60, innerWidth * 0.18, innerHeight * 0.28), 1200);
-  setTimeout(() => burst(60, innerWidth * 0.82, innerHeight * 0.28), 1500);
-  setTimeout(() => burst(50, innerWidth * 0.5,  innerHeight * 0.15), 2000);
+  /* 8. Авто-салют (феєрверки при завантаженні) */
+  setTimeout(() => burst(80), 500);
+  setTimeout(() => burst(60, innerWidth * 0.18, innerHeight * 0.28), 1000);
+  setTimeout(() => burst(60, innerWidth * 0.82, innerHeight * 0.28), 1400);
+  setTimeout(() => burst(50, innerWidth * 0.5,  innerHeight * 0.15), 1900);
 
-  /* ============================================================
-     9. СВІТІННЯ ЗА ПАЛЬЦЕМ
-  ============================================================ */
+  /* 9. Світіння за пальцем */
   const glowEl = document.getElementById('glow');
   let glowVisible = false;
-
   function moveGlow(x, y) {
     glowEl.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     if (!glowVisible) { glowEl.style.opacity = '1'; glowVisible = true; }
   }
-
   addEventListener('pointermove', e => moveGlow(e.clientX, e.clientY), { passive: true });
   addEventListener('pointerdown', e => moveGlow(e.clientX, e.clientY), { passive: true });
   addEventListener('pointerleave', () => { glowEl.style.opacity = '0'; glowVisible = false; });
 
-  /* ============================================================
-     10. КНОПКА «Натисни»
-  ============================================================ */
+  /* 10. Кнопка «Натисни» */
   const btn = document.getElementById('surprise');
   const labels = ['Натисни 💫', 'Ще раз 💖', 'Ти чудова ✨', 'З святом! 🎂', 'Обіймаю 🤗'];
   let n = 0;
-
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const r = btn.getBoundingClientRect();
@@ -644,9 +582,7 @@
     if (navigator.vibrate) navigator.vibrate(15);
   });
 
-  /* ============================================================
-     11. КЛІК У БУДЬ-ЯКОМУ МІСЦІ
-  ============================================================ */
+  /* 11. Клік у будь-якому місці */
   addEventListener('pointerdown', (e) => {
     if (e.target.closest('#surprise')) return;
     if (e.target.closest('.mini-btn')) return;
@@ -655,12 +591,9 @@
     burst(45, e.clientX, e.clientY);
   });
 
-  /* ============================================================
-     12. 3D-ПАРАЛЛАКС
-  ============================================================ */
+  /* 12. 3D-параллакс */
   const card = document.getElementById('card');
   let tiltX = 0, tiltY = 0, tx = 0, ty = 0;
-
   function applyTilt() {
     tiltX += (tx - tiltX) * 0.08;
     tiltY += (ty - tiltY) * 0.08;
@@ -669,34 +602,157 @@
     requestAnimationFrame(applyTilt);
   }
   applyTilt();
-
   addEventListener('pointermove', (e) => {
-    const cx = innerWidth / 2;
-    const cy = innerHeight / 2;
+    const cx = innerWidth / 2, cy = innerHeight / 2;
     tx = (e.clientX - cx) / cx;
     ty = (e.clientY - cy) / cy;
   }, { passive: true });
 
-  /* ============================================================
-     13. ГІРОСКОП
-  ============================================================ */
+  /* 13. Гіроскоп */
   function onOrient(e) {
     if (e.gamma == null || e.beta == null) return;
     tx = Math.max(-1, Math.min(1, e.gamma / 30));
     ty = Math.max(-1, Math.min(1, (e.beta - 45) / 40));
   }
-
   addEventListener('pointerdown', () => {
     if (typeof DeviceOrientationEvent !== 'undefined' &&
         typeof DeviceOrientationEvent.requestPermission === 'function') {
       DeviceOrientationEvent.requestPermission()
-        .then(s => {
-          if (s === 'granted') addEventListener('deviceorientation', onOrient);
-        })
+        .then(s => { if (s === 'granted') addEventListener('deviceorientation', onOrient); })
         .catch(() => {});
     } else if (typeof DeviceOrientationEvent !== 'undefined') {
       addEventListener('deviceorientation', onOrient);
     }
   }, { once: true });
 
-  /* =
+  /* 14. Лист */
+  const letterBtn = document.getElementById('openLetter');
+  const letterEl = document.getElementById('letter');
+  letterBtn.addEventListener('click', () => {
+    letterEl.classList.toggle('open');
+    letterBtn.textContent = letterEl.classList.contains('open') ? '💌 Закрити' : '💌 Лист';
+  });
+
+  /* 15. Зберегти PNG */
+  const saveBtn = document.getElementById('savePng');
+  saveBtn.addEventListener('click', async () => {
+    if (typeof html2canvas === 'undefined') {
+      alert('Не вдалося завантажити бібліотеку. Спробуйте пізніше.');
+      return;
+    }
+    saveBtn.textContent = '⏳ Готую...';
+    saveBtn.disabled = true;
+    try {
+      const canvas = await html2canvas(card, {
+        backgroundColor: null, scale: 2, useCORS: true, allowTaint: true, logging: false,
+      });
+      const link = document.createElement('a');
+      link.download = `birthday-card-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      saveBtn.textContent = '✅ Збережено';
+      setTimeout(() => { saveBtn.textContent = '📸 Зберегти'; saveBtn.disabled = false; }, 1800);
+    } catch (err) {
+      console.error(err);
+      saveBtn.textContent = '❌ Помилка';
+      setTimeout(() => { saveBtn.textContent = '📸 Зберегти'; saveBtn.disabled = false; }, 1800);
+    }
+  });
+
+  /* 16. МУЗИКА (працює завжди: mp3 або дзвіночки) */
+  const audio = document.getElementById('bgAudio');
+  const audioBtn = document.getElementById('audioToggle');
+  let audioReady = false;
+  let musicPlaying = false;
+
+  // Перевіряємо, чи завантажився mp3
+  audio.addEventListener('canplaythrough', () => { audioReady = true; });
+  audio.addEventListener('error', () => { audioReady = false; });
+
+  // Резервний WebAudio-синтезатор (якщо mp3 немає)
+  let audioCtx = null;
+  let musicTimer = null;
+  let step = 0;
+  const notes = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+  const pattern = [0, 2, 4, 2, 1, 3, 5, 3, 0, 2, 4, 2, 1, 3, 4, 2];
+
+  function playNote(freq, time, duration = 0.9, volume = 0.06) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(volume, time + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(time);
+    osc.stop(time + duration + 0.1);
+  }
+
+  function playStep() {
+    if (!musicPlaying || audioReady) return;
+    const now = audioCtx.currentTime;
+    const noteIndex = pattern[step % pattern.length];
+    playNote(notes[noteIndex], now, 1.1, 0.06);
+    playNote(notes[noteIndex] * 2, now + 0.05, 0.7, 0.02);
+    step++;
+    musicTimer = setTimeout(playStep, 500);
+  }
+
+  function startSynth() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    musicPlaying = true;
+    step = 0;
+    playStep();
+  }
+
+  function stopSynth() {
+    musicPlaying = false;
+    if (musicTimer) clearTimeout(musicTimer);
+  }
+
+  audioBtn.addEventListener('click', () => {
+    // Якщо mp3 є — граємо його
+    if (audioReady || audio.src) {
+      if (!musicPlaying) {
+        audio.volume = 0.5;
+        audio.play().then(() => {
+          musicPlaying = true;
+          audioBtn.textContent = '🔊';
+        }).catch(() => {
+          // Якщо mp3 не завантажився — запускаємо дзвіночки
+          startSynth();
+          audioBtn.textContent = '🔊';
+        });
+      } else {
+        audio.pause();
+        musicPlaying = false;
+        audioBtn.textContent = '🔇';
+        stopSynth();
+      }
+    } else {
+      if (!musicPlaying) {
+        startSynth();
+        audioBtn.textContent = '🔊';
+      } else {
+        stopSynth();
+        audioBtn.textContent = '🔇';
+      }
+    }
+  });
+
+  /* 17. Telegram Mini App */
+  if (window.Telegram?.WebApp) {
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    try {
+      tg.setHeaderColor('#140a18');
+      tg.setBackgroundColor('#140a18');
+    } catch (err) {}
+  }
+</script>
+</body>
+</html>
