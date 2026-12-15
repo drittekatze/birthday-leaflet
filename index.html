@@ -267,20 +267,20 @@
     color: #ffd98a;
   }
 
-  /* ===== ДРУГА СТОРІНКА ===== */
-  .page-two {
+  /* ===== ДРУГА ТА ТРЕТЯ СТОРІНКИ ===== */
+  .page-two, .page-three {
     display: none;
     opacity: 0;
     transform: translateX(40px);
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
-  .page-two.active {
+  .page-two.active, .page-three.active {
     display: block;
     opacity: 1;
     transform: translateX(0);
   }
 
-  /* ===== ДИНАМІЧНИЙ БЛОК НА ДРУГІЙ СТОРІНЦІ ===== */
+  /* ===== ДИНАМІЧНИЙ БЛОК ===== */
   .dynamic-box {
     margin-top: 16px;
     padding: 0 4px;
@@ -307,6 +307,23 @@
     background: rgba(184,134,11,0.08);
     color: #8b6914;
     border-color: rgba(184,134,11,0.4);
+  }
+
+  /* ===== ВЕЛИКЕ СЕРЦЕ НА ТРЕТІЙ СТОРІНЦІ ===== */
+  .big-heart {
+    font-size: 90px;
+    line-height: 1;
+    margin: 10px auto 18px;
+    display: inline-block;
+    animation: heartBeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 24px rgba(255, 140, 190, 0.8));
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15%      { transform: scale(1.18); }
+    30%      { transform: scale(1); }
+    45%      { transform: scale(1.12); }
+    60%      { transform: scale(1); }
   }
 
   /* ===== ПЛАВАЮЧІ КНОПКИ ТЕМИ ТА ЗВУКУ ===== */
@@ -415,6 +432,7 @@
       <div class="actions">
         <button class="mini-btn" id="prevPage">← Назад</button>
         <button class="mini-btn" id="finalBoom">🎉 Салют</button>
+        <button class="mini-btn" id="nextPageTwo">Фінал ✨</button>
       </div>
 
       <div class="actions" style="margin-top: 12px;">
@@ -424,6 +442,29 @@
       </div>
 
       <div id="dynamicBox" class="dynamic-box"></div>
+    </div>
+
+    <!-- ============ ТРЕТЯ ЧАСТИНА ============ -->
+    <div class="page-three" id="pageThree">
+      <div class="eyebrow">Фінал</div>
+
+      <div class="big-heart" id="bigHeart">🤍</div>
+
+      <h2>Дякую, що дійшла до кінця 💛</h2>
+      <div class="divider"></div>
+
+      <p>Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.</p>
+
+      <p>Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.</p>
+
+      <p>Нехай 19 буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍</p>
+
+      <div class="signature">з теплом і чимось більшим ✨</div>
+
+      <div class="actions">
+        <button class="mini-btn" id="prevPageTwo">← Назад</button>
+        <button class="mini-btn" id="restartBtn">↺ Спочатку</button>
+      </div>
     </div>
 
   </main>
@@ -730,11 +771,14 @@
   const prevBtn = document.getElementById('prevPage');
   const pageOne = document.getElementById('pageOne');
   const pageTwo = document.getElementById('pageTwo');
+  const pageThree = document.getElementById('pageThree');
+  const dynamicBox = document.getElementById('dynamicBox');
 
   function showPageTwo() {
     pageOne.style.display = 'none';
+    pageThree.classList.remove('active');
     pageTwo.classList.add('active');
-    dynamicBox.innerHTML = ''; // скидаємо блок при переході
+    if (dynamicBox) dynamicBox.innerHTML = '';
     burst(120, innerWidth * 0.5, innerHeight * 0.3);
     setTimeout(() => burst(90, innerWidth * 0.2, innerHeight * 0.4), 200);
     setTimeout(() => burst(90, innerWidth * 0.8, innerHeight * 0.4), 400);
@@ -743,6 +787,7 @@
 
   function showPageOne() {
     pageTwo.classList.remove('active');
+    pageThree.classList.remove('active');
     pageOne.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
     burst(50, innerWidth / 2, innerHeight / 2);
@@ -761,7 +806,6 @@
   });
 
   /* 16.5. Інтерактив на другій сторінці */
-  const dynamicBox = document.getElementById('dynamicBox');
   const wishBtn = document.getElementById('wishBtn');
   const questionBtn = document.getElementById('questionBtn');
   const coffeeBtn = document.getElementById('coffeeBtn');
@@ -819,6 +863,39 @@
     burst(70, r.left + r.width / 2, r.top + r.height / 2);
     if (navigator.vibrate) navigator.vibrate(20);
   });
+
+  /* 16.6. ПЕРЕХІД НА ТРЕТЮ ЧАСТИНУ */
+  const nextPageTwoBtn = document.getElementById('nextPageTwo');
+  const prevPageTwoBtn = document.getElementById('prevPageTwo');
+  const restartBtn = document.getElementById('restartBtn');
+
+  function showPageThree() {
+    pageTwo.classList.remove('active');
+    pageThree.classList.add('active');
+    burst(140, innerWidth * 0.5, innerHeight * 0.3);
+    setTimeout(() => burst(100, innerWidth * 0.25, innerHeight * 0.35), 250);
+    setTimeout(() => burst(100, innerWidth * 0.75, innerHeight * 0.35), 500);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backToPageTwo() {
+    pageThree.classList.remove('active');
+    pageTwo.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restartCard() {
+    pageThree.classList.remove('active');
+    pageTwo.classList.remove('active');
+    pageOne.style.display = 'block';
+    if (dynamicBox) dynamicBox.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    burst(80, innerWidth / 2, innerHeight / 2);
+  }
+
+  nextPageTwoBtn.addEventListener('click', showPageThree);
+  prevPageTwoBtn.addEventListener('click', backToPageTwo);
+  restartBtn.addEventListener('click', restartCard);
 
   /* 17. МУЗИКА (mp3 або дзвіночки) */
   const audio = document.getElementById('bgAudio');
