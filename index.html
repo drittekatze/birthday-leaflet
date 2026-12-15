@@ -28,11 +28,8 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* ============ ФОН ============ */
   .bg {
-    position: fixed;
-    inset: 0;
-    z-index: -5;
+    position: fixed; inset: 0; z-index: -5;
     background:
       radial-gradient(ellipse at 20% 10%, #3d1f3a 0%, transparent 45%),
       radial-gradient(ellipse at 80% 20%, #2a1a4a 0%, transparent 45%),
@@ -45,23 +42,11 @@
     100% { filter: hue-rotate(25deg) saturate(1.2); }
   }
 
-  /* Световые лучи сверху */
-  .rays {
-    position: fixed;
-    inset: 0;
-    z-index: -4;
-    pointer-events: none;
-    overflow: hidden;
-    opacity: 0.5;
-  }
+  .rays { position: fixed; inset: 0; z-index: -4; pointer-events: none; overflow: hidden; opacity: 0.5; }
   .ray {
-    position: absolute;
-    top: -20%;
-    width: 2px;
-    height: 140%;
-    background: linear-gradient(to bottom, transparent, rgba(255, 220, 180, 0.35), transparent);
-    filter: blur(1px);
-    transform-origin: top center;
+    position: absolute; top: -20%; width: 2px; height: 140%;
+    background: linear-gradient(to bottom, transparent, rgba(255,220,180,0.35), transparent);
+    filter: blur(1px); transform-origin: top center;
     animation: raySway 9s ease-in-out infinite alternate;
   }
   @keyframes raySway {
@@ -69,90 +54,55 @@
     100% { transform: rotate(8deg)  scaleY(1.15); opacity: 0.85; }
   }
 
-  /* Canvas-слои */
   #dust      { position: fixed; inset: 0; z-index: -3; pointer-events: none; }
   #particles { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
   #confetti  { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
 
-  /* Свечение за пальцем */
   #glow {
-    position: fixed;
-    width: 360px; height: 360px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 140, 190, 0.4), rgba(180, 130, 255, 0.15) 40%, transparent 70%);
-    filter: blur(40px);
-    pointer-events: none;
-    z-index: 60;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
-    will-change: transform, opacity;
+    position: fixed; width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,140,190,0.4), rgba(180,130,255,0.15) 40%, transparent 70%);
+    filter: blur(40px); pointer-events: none; z-index: 60;
+    transform: translate(-50%, -50%); opacity: 0;
+    transition: opacity 0.5s ease; will-change: transform, opacity;
     mix-blend-mode: screen;
   }
 
-  /* Виньетка */
   .vignette {
-    position: fixed;
-    inset: 0;
-    z-index: 65;
-    pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(10, 5, 15, 0.65) 100%);
+    position: fixed; inset: 0; z-index: 65; pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgba(10,5,15,0.65) 100%);
   }
 
-  /* ============ СЦЕНА ============ */
   .stage {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 16px;
-    perspective: 1600px;
-    position: relative;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 30px 16px; perspective: 1600px; position: relative;
   }
 
-  /* ============ КАРТОЧКА ============ */
   .card {
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    padding: 52px 34px 44px;
-    border-radius: 36px;
-    background:
-      linear-gradient(155deg,
-        rgba(60, 30, 60, 0.85) 0%,
-        rgba(30, 15, 40, 0.9) 100%);
+    position: relative; width: 100%; max-width: 460px;
+    padding: 52px 34px 44px; border-radius: 36px;
+    background: linear-gradient(155deg, rgba(60,30,60,0.85) 0%, rgba(30,15,40,0.9) 100%);
     backdrop-filter: blur(24px) saturate(150%);
     -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border: 1px solid rgba(232, 198, 122, 0.35);
+    border: 1px solid rgba(232,198,122,0.35);
     box-shadow:
-      0 50px 120px -30px rgba(0, 0, 0, 0.7),
-      0 0 80px -20px rgba(255, 140, 190, 0.35),
-      0 0 0 1px rgba(255, 220, 180, 0.08) inset,
-      0 1px 0 rgba(255, 255, 255, 0.08) inset;
-    text-align: center;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    will-change: transform;
-    opacity: 0;
-    transform: translateY(50px) scale(0.92);
+      0 50px 120px -30px rgba(0,0,0,0.7),
+      0 0 80px -20px rgba(255,140,190,0.35),
+      0 0 0 1px rgba(255,220,180,0.08) inset,
+      0 1px 0 rgba(255,255,255,0.08) inset;
+    text-align: center; overflow: hidden;
+    transform-style: preserve-3d; will-change: transform;
+    opacity: 0; transform: translateY(50px) scale(0.92);
     animation: cardIn 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
   }
-  @keyframes cardIn {
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
+  @keyframes cardIn { to { opacity: 1; transform: translateY(0) scale(1); } }
 
-  /* Внешнее свечение */
   .card::before {
-    content: "";
-    position: absolute;
-    inset: -100px;
+    content: ""; position: absolute; inset: -100px;
     background:
-      radial-gradient(circle at 30% 0%, rgba(255, 130, 180, 0.55), transparent 55%),
-      radial-gradient(circle at 70% 100%, rgba(180, 130, 255, 0.55), transparent 55%);
-    filter: blur(60px);
-    z-index: -1;
-    pointer-events: none;
+      radial-gradient(circle at 30% 0%, rgba(255,130,180,0.55), transparent 55%),
+      radial-gradient(circle at 70% 100%, rgba(180,130,255,0.55), transparent 55%);
+    filter: blur(60px); z-index: -1; pointer-events: none;
     animation: haloPulse 7s ease-in-out infinite alternate;
   }
   @keyframes haloPulse {
@@ -160,24 +110,13 @@
     100% { opacity: 1;    transform: scale(1.05); }
   }
 
-  /* Бегущий блик по стеклу */
   .card::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -60%;
-    width: 40%;
-    height: 200%;
-    background: linear-gradient(105deg,
-      transparent 20%,
-      rgba(255, 240, 220, 0.32) 45%,
-      rgba(255, 240, 220, 0.55) 50%,
-      rgba(255, 240, 220, 0.32) 55%,
-      transparent 80%);
+    content: ""; position: absolute; top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: linear-gradient(105deg, transparent 20%, rgba(255,240,220,0.32) 45%, rgba(255,240,220,0.55) 50%, rgba(255,240,220,0.32) 55%, transparent 80%);
     transform: rotate(14deg);
     animation: glassShine 8s ease-in-out infinite;
-    pointer-events: none;
-    mix-blend-mode: screen;
+    pointer-events: none; mix-blend-mode: screen;
   }
   @keyframes glassShine {
     0%, 75% { transform: translateX(-80%) rotate(14deg); opacity: 0; }
@@ -185,86 +124,51 @@
     100%    { transform: translateX(360%) rotate(14deg); opacity: 0; }
   }
 
-  /* Золотые уголки (гравированные) */
   .corner {
-    position: absolute;
-    width: 44px;
-    height: 44px;
-    border: 1.5px solid rgba(232, 198, 122, 0.75);
+    position: absolute; width: 44px; height: 44px;
+    border: 1.5px solid rgba(232,198,122,0.75);
     pointer-events: none;
-    filter: drop-shadow(0 0 8px rgba(232, 198, 122, 0.6));
+    filter: drop-shadow(0 0 8px rgba(232,198,122,0.6));
   }
   .tl { top: 22px; left: 22px; border-right: none; border-bottom: none; border-top-left-radius: 18px; }
   .tr { top: 22px; right: 22px; border-left: none; border-bottom: none; border-top-right-radius: 18px; }
   .bl { bottom: 22px; left: 22px; border-right: none; border-top: none; border-bottom-left-radius: 18px; }
   .br { bottom: 22px; right: 22px; border-left: none; border-top: none; border-bottom-right-radius: 18px; }
 
-  /* ============ ТЕКСТ ============ */
   .eyebrow {
-    font-size: 11px;
-    letter-spacing: 8px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
-    opacity: 0;
-    animation: fadeUp 0.9s ease 0.85s forwards;
-    font-weight: 500;
-    text-shadow: 0 0 12px rgba(232, 198, 122, 0.5);
+    font-size: 11px; letter-spacing: 8px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    opacity: 0; animation: fadeUp 0.9s ease 0.85s forwards; font-weight: 500;
+    text-shadow: 0 0 12px rgba(232,198,122,0.5);
   }
 
-  /* ============ ЦИФРА 19 ============ */
   .number-wrap {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 8px;
+    position: relative; display: inline-block; margin-bottom: 8px;
     transform: translateZ(60px);
   }
   .number {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 148px;
-    font-weight: 700;
-    line-height: 0.82;
-    letter-spacing: -8px;
-    display: block;
-    position: relative;
-    background: linear-gradient(140deg,
-      #ffd98a 0%, #ff9ec4 18%, #c084fc 40%, #b084fc 52%,
-      #ffd98a 72%, #ff7ba9 88%, #ffd98a 100%);
+    font-size: 148px; font-weight: 700; line-height: 0.82; letter-spacing: -8px;
+    display: block; position: relative;
+    background: linear-gradient(140deg, #ffd98a 0%, #ff9ec4 18%, #c084fc 40%, #b084fc 52%, #ffd98a 72%, #ff7ba9 88%, #ffd98a 100%);
     background-size: 300% 300%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    filter:
-      drop-shadow(0 0 30px rgba(255, 140, 190, 0.6))
-      drop-shadow(0 0 60px rgba(180, 130, 255, 0.4));
-    animation:
-      numIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
-      gradientShift 9s ease-in-out infinite;
-    opacity: 0;
-    transform: scale(0.6) rotate(-6deg);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,140,190,0.6)) drop-shadow(0 0 60px rgba(180,130,255,0.4));
+    animation: numIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards, gradientShift 9s ease-in-out infinite;
+    opacity: 0; transform: scale(0.6) rotate(-6deg);
   }
-  @keyframes numIn {
-    to { opacity: 1; transform: scale(1) rotate(0); }
-  }
+  @keyframes numIn { to { opacity: 1; transform: scale(1) rotate(0); } }
   @keyframes gradientShift {
     0%, 100% { background-position: 0% 50%; }
     50%      { background-position: 100% 50%; }
   }
 
-  /* Золотая обводка «19» сзади */
   .number-halo {
-    position: absolute;
-    top: 0; left: 0; right: 0;
+    position: absolute; top: 0; left: 0; right: 0;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 148px;
-    font-weight: 700;
-    line-height: 0.82;
-    letter-spacing: -8px;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(232, 198, 122, 0.35);
-    pointer-events: none;
-    z-index: -1;
-    filter: blur(1px);
+    font-size: 148px; font-weight: 700; line-height: 0.82; letter-spacing: -8px;
+    color: transparent; -webkit-text-stroke: 1px rgba(232,198,122,0.35);
+    pointer-events: none; z-index: -1; filter: blur(1px);
     animation: haloFloat 6s ease-in-out infinite alternate;
   }
   @keyframes haloFloat {
@@ -273,20 +177,14 @@
   }
 
   .sparkle {
-    position: absolute;
-    top: -10px;
-    right: -24px;
-    font-size: 30px;
+    position: absolute; top: -10px; right: -24px; font-size: 30px;
     animation: sparkle 2.4s ease-in-out infinite;
-    filter: drop-shadow(0 0 10px rgba(255, 220, 140, 1));
+    filter: drop-shadow(0 0 10px rgba(255,220,140,1));
   }
   .sparkle2 {
-    position: absolute;
-    bottom: 6px;
-    left: -26px;
-    font-size: 22px;
+    position: absolute; bottom: 6px; left: -26px; font-size: 22px;
     animation: sparkle 2.4s ease-in-out 0.8s infinite;
-    filter: drop-shadow(0 0 10px rgba(255, 220, 140, 1));
+    filter: drop-shadow(0 0 10px rgba(255,220,140,1));
   }
   @keyframes sparkle {
     0%, 100% { transform: scale(1) rotate(0); opacity: 1; }
@@ -295,61 +193,40 @@
 
   h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    font-weight: 600;
-    line-height: 1.1;
-    color: #f3e4f5;
-    margin-bottom: 20px;
-    opacity: 0;
-    animation: fadeUp 1s ease 0.95s forwards;
+    font-size: 38px; font-weight: 600; line-height: 1.1;
+    color: #f3e4f5; margin-bottom: 20px;
+    opacity: 0; animation: fadeUp 1s ease 0.95s forwards;
     transform: translateZ(40px);
-    text-shadow: 0 2px 20px rgba(255, 140, 190, 0.25);
+    text-shadow: 0 2px 20px rgba(255,140,190,0.25);
   }
   h1 em {
-    font-style: normal;
-    font-weight: 700;
+    font-style: normal; font-weight: 700;
     background: linear-gradient(120deg, #ffd98a, #ff9ec4, #c084fc, #ffd98a);
     background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: gradientShift 6s ease-in-out infinite;
-    filter: drop-shadow(0 0 14px rgba(255, 200, 140, 0.5));
+    filter: drop-shadow(0 0 14px rgba(255,200,140,0.5));
   }
 
-  /* Золотой разделитель */
   .divider {
-    width: 120px;
-    height: 1px;
-    margin: 0 auto 24px;
+    width: 120px; height: 1px; margin: 0 auto 24px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    position: relative;
-    opacity: 0;
+    position: relative; opacity: 0;
     animation: fadeUp 0.9s ease 1.1s forwards;
-    box-shadow: 0 0 12px rgba(232, 198, 122, 0.6);
+    box-shadow: 0 0 12px rgba(232,198,122,0.6);
   }
   .divider::after {
-    content: "✦";
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    content: "✦"; position: absolute; top: 50%; left: 50%;
     transform: translate(-50%, -55%);
-    color: var(--gold-bright);
-    background: #1f1024;
-    padding: 0 12px;
-    font-size: 14px;
-    filter: drop-shadow(0 0 8px rgba(232, 198, 122, 1));
+    color: var(--gold-bright); background: #1f1024;
+    padding: 0 12px; font-size: 14px;
+    filter: drop-shadow(0 0 8px rgba(232,198,122,1));
   }
 
-  /* ============ ТЕКСТ ============ */
   .text p {
-    font-size: 15.5px;
-    line-height: 1.8;
-    color: #d8c8de;
-    margin-bottom: 14px;
-    opacity: 0;
-    animation: fadeUp 1s ease forwards;
-    transform: translateZ(30px);
+    font-size: 15.5px; line-height: 1.8; color: #d8c8de;
+    margin-bottom: 14px; opacity: 0;
+    animation: fadeUp 1s ease forwards; transform: translateZ(30px);
   }
   .text p:nth-child(1) { animation-delay: 1.25s; }
   .text p:nth-child(2) { animation-delay: 1.4s; }
@@ -359,11 +236,9 @@
     font-weight: 600;
     background: linear-gradient(120deg, var(--gold-bright), #ff9ec4, var(--gold-bright));
     background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
     animation: gradientShift 5s ease-in-out infinite;
-    filter: drop-shadow(0 0 8px rgba(255, 200, 140, 0.5));
+    filter: drop-shadow(0 0 8px rgba(255,200,140,0.5));
   }
 
   @keyframes fadeUp {
@@ -373,74 +248,55 @@
 
   .signature {
     margin-top: 24px;
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 20px;
-    color: var(--gold);
-    opacity: 0;
-    animation: fadeUp 1s ease 1.8s forwards;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 20px; color: var(--gold);
+    opacity: 0; animation: fadeUp 1s ease 1.8s forwards;
     transform: translateZ(30px);
-    text-shadow: 0 0 16px rgba(232, 198, 122, 0.5);
+    text-shadow: 0 0 16px rgba(232,198,122,0.5);
   }
 
-  /* ============ КНОПКА ============ */
   .btn-wrap {
-    position: relative;
-    display: inline-block;
-    margin-top: 32px;
-    opacity: 0;
-    animation: fadeUp 1s ease 1.95s forwards;
+    position: relative; display: inline-block; margin-top: 32px;
+    opacity: 0; animation: fadeUp 1s ease 1.95s forwards;
     transform: translateZ(60px);
   }
   .btn-wrap::before {
-    content: "";
-    position: absolute;
-    inset: -8px;
+    content: ""; position: absolute; inset: -8px;
     border-radius: 999px;
-    border: 1.5px solid rgba(255, 200, 140, 0.6);
+    border: 1.5px solid rgba(255,200,140,0.6);
     animation: ringPulse 2.8s ease-in-out infinite;
     pointer-events: none;
   }
   .btn-wrap::after {
-    content: "";
-    position: absolute;
-    inset: -16px;
+    content: ""; position: absolute; inset: -16px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 140, 190, 0.35);
+    border: 1px solid rgba(255,140,190,0.35);
     animation: ringPulse 2.8s ease-in-out 0.4s infinite;
     pointer-events: none;
   }
   @keyframes ringPulse {
-    0%, 100% { transform: scale(1);   opacity: 0.7; }
+    0%, 100% { transform: scale(1); opacity: 0.7; }
     50%      { transform: scale(1.12); opacity: 0.15; }
   }
 
   .btn {
-    padding: 18px 46px;
-    border: none;
-    border-radius: 999px;
+    padding: 18px 46px; border: none; border-radius: 999px;
     background: linear-gradient(135deg, #ff8fb1 0%, #c084fc 50%, #ffd98a 100%);
     background-size: 250% 250%;
     color: #1a0d1f;
     font-family: 'Manrope', sans-serif;
-    font-size: 15.5px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    font-size: 15.5px; font-weight: 700; letter-spacing: 0.4px;
+    cursor: pointer; position: relative; overflow: hidden;
     box-shadow:
-      0 20px 44px -12px rgba(255, 140, 190, 0.65),
-      0 8px 20px -6px rgba(180, 130, 255, 0.5),
-      0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      0 20px 44px -12px rgba(255,140,190,0.65),
+      0 8px 20px -6px rgba(180,130,255,0.5),
+      0 0 0 1px rgba(255,255,255,0.35) inset;
     transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
                 box-shadow 0.3s ease,
                 background-position 0.5s ease;
   }
   .btn::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+    content: ""; position: absolute; inset: 0;
     background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.65) 50%, transparent 70%);
     transform: translateX(-130%);
     animation: btnShine 3.8s ease-in-out infinite;
@@ -452,10 +308,9 @@
   .btn:hover { background-position: 100% 50%; }
   .btn:active {
     transform: scale(0.93);
-    box-shadow: 0 8px 20px -6px rgba(255, 140, 190, 0.6);
+    box-shadow: 0 8px 20px -6px rgba(255,140,190,0.6);
   }
 
-  /* ============ АДАПТИВ ============ */
   @media (max-width: 380px) {
     .card { padding: 42px 24px 32px; }
     .number, .number-halo { font-size: 118px; letter-spacing: -5px; }
@@ -514,7 +369,7 @@
       <div class="signature">з теплом, для тебе ✨</div>
 
       <div class="btn-wrap">
-        <button class="btn" id="surprise">Натисни 💫</button>
+        <button class="btn" id="surprise" type="button">Натисни 💫</button>
       </div>
     </main>
   </div>
@@ -522,37 +377,39 @@
 <script>
   'use strict';
 
-  /* ================================================================
-     0. Утилиты
-  ================================================================ */
+  /* ============================================================
+     Утиліти
+  ============================================================ */
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const rand = (min, max) => Math.random() * (max - min) + min;
   const COLORS = ['#ff8fb1', '#c084fc', '#ffd98a', '#7dd3fc', '#86efac', '#fda4af', '#ffffff', '#ffb347'];
 
-  /* ================================================================
-     1. Световые лучи
-  ================================================================ */
+  /* ============================================================
+     1. Світлові промені
+  ============================================================ */
   const rays = document.getElementById('rays');
-  for (let i = 0; i < 7; i++) {
-    const r = document.createElement('span');
-    r.className = 'ray';
-    r.style.left = (10 + Math.random() * 80) + '%';
-    r.style.animationDelay = (-Math.random() * 9) + 's';
-    r.style.animationDuration = (7 + Math.random() * 6) + 's';
-    rays.appendChild(r);
+  if (rays) {
+    for (let i = 0; i < 7; i++) {
+      const r = document.createElement('span');
+      r.className = 'ray';
+      r.style.left = (10 + Math.random() * 80) + '%';
+      r.style.animationDelay = (-Math.random() * 9) + 's';
+      r.style.animationDuration = (7 + Math.random() * 6) + 's';
+      rays.appendChild(r);
+    }
   }
 
-  /* ================================================================
-     2. Золотая пыль (canvas)
-  ================================================================ */
+  /* ============================================================
+     2. Золота пилюка
+  ============================================================ */
   const dustCanvas = document.getElementById('dust');
   const dctx = dustCanvas.getContext('2d');
-  let DW, DH, dust = [];
+  let dust = [];
 
   function initDust() {
-    DW = dustCanvas.width  = innerWidth  * dpr;
-    DH = dustCanvas.height = innerHeight * dpr;
-    dustCanvas.style.width  = innerWidth  + 'px';
+    dustCanvas.width  = innerWidth * dpr;
+    dustCanvas.height = innerHeight * dpr;
+    dustCanvas.style.width  = innerWidth + 'px';
     dustCanvas.style.height = innerHeight + 'px';
     dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -580,8 +437,8 @@
       p.y += p.vy;
       p.a += p.speed;
 
-      if (p.y < -10)  { p.y = innerHeight + 10; p.x = rand(0, innerWidth); }
-      if (p.x < -10)  p.x = innerWidth + 10;
+      if (p.y < -10) { p.y = innerHeight + 10; p.x = rand(0, innerWidth); }
+      if (p.x < -10) p.x = innerWidth + 10;
       if (p.x > innerWidth + 10) p.x = -10;
 
       const alpha = 0.25 + Math.abs(Math.sin(p.a)) * 0.7;
@@ -597,17 +454,17 @@
   }
   drawDust();
 
-  /* ================================================================
-     3. Частицы-звёзды с лёгкой физикой (canvas)
-  ================================================================ */
+  /* ============================================================
+     3. Частинки-зірки
+  ============================================================ */
   const pCanvas = document.getElementById('particles');
   const pctx = pCanvas.getContext('2d');
-  let PW, PH, particles = [];
+  let particles = [];
 
   function initParticles() {
-    PW = pCanvas.width  = innerWidth  * dpr;
-    PH = pCanvas.height = innerHeight * dpr;
-    pCanvas.style.width  = innerWidth  + 'px';
+    pCanvas.width  = innerWidth * dpr;
+    pCanvas.height = innerHeight * dpr;
+    pCanvas.style.width  = innerWidth + 'px';
     pCanvas.style.height = innerHeight + 'px';
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
@@ -652,6 +509,48 @@
   }
   drawParticles();
 
+  /* ============================================================
+     4. Конфеті
+  ============================================================ */
+  const cCanvas = document.getElementById('confetti');
+  const cctx = cCanvas.getContext('2d');
+  let pieces = [];
+
+  function resizeConfetti() {
+    cCanvas.width  = innerWidth * dpr;
+    cCanvas.height = innerHeight * dpr;
+    cCanvas.style.width  = innerWidth + 'px';
+    cCanvas.style.height = innerHeight + 'px';
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeConfetti();
+
   addEventListener('resize', () => { initDust(); initParticles(); resizeConfetti(); });
 
-  /* =========================================================
+  function burst(count = 90, ox, oy) {
+    const cx = ox ?? innerWidth / 2;
+    const cy = oy ?? innerHeight * 0.32;
+    for (let i = 0; i < count; i++) {
+      const angle = rand(0, Math.PI * 2);
+      const speed = rand(3, 12);
+      pieces.push({
+        x: cx, y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 5,
+        size: rand(5, 12),
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: rand(0, Math.PI * 2),
+        vr: rand(-0.4, 0.4),
+        life: 1,
+        shape: Math.random() < 0.35 ? 'heart' : 'rect',
+        glow: Math.random() < 0.3,
+      });
+    }
+  }
+
+  function drawHeart(x, y, size) {
+    cctx.beginPath();
+    const s = size / 2;
+    cctx.moveTo(x, y + s * 0.3);
+    cctx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.5);
+   
