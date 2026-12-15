@@ -175,7 +175,6 @@
     font-style: italic; font-size: 19px; color: #e8c67a;
   }
 
-  /* ===== КНОПКА ===== */
   .btn-wrap { position: relative; display: inline-block; margin-top: 28px; }
   .btn-wrap::before {
     content: ""; position: absolute; inset: -8px; border-radius: 999px;
@@ -215,7 +214,6 @@
   }
   .btn:active { transform: scale(0.94); }
 
-  /* ===== ДОДАТКОВІ КНОПКИ ===== */
   .actions {
     display: flex;
     justify-content: center;
@@ -242,80 +240,43 @@
     border-color: rgba(184,134,11,0.4);
   }
 
-  /* ===== ПРИХОВАНЕ ПИСЬМО ===== */
   .letter {
-    max-height: 0;
-    overflow: hidden;
+    max-height: 0; overflow: hidden;
     transition: max-height 0.6s ease, margin 0.4s ease, opacity 0.6s ease;
-    opacity: 0;
-    margin-top: 0;
+    opacity: 0; margin-top: 0;
   }
-  .letter.open {
-    max-height: 500px;
-    opacity: 1;
-    margin-top: 20px;
-  }
+  .letter.open { max-height: 600px; opacity: 1; margin-top: 20px; }
   .letter-inner {
-    padding: 18px 16px;
-    border-radius: 18px;
+    padding: 18px 16px; border-radius: 18px;
     background: rgba(232,198,122,0.1);
     border: 1px dashed rgba(232,198,122,0.4);
     font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #ffd98a;
+    font-style: italic; font-size: 17px; line-height: 1.6; color: #ffd98a;
   }
 
-  /* ===== ДРУГА ТА ТРЕТЯ СТОРІНКИ ===== */
   .page-two, .page-three {
-    display: none;
-    opacity: 0;
-    transform: translateX(40px);
+    display: none; opacity: 0; transform: translateX(40px);
     transition: opacity 0.5s ease, transform 0.5s ease;
   }
   .page-two.active, .page-three.active {
-    display: block;
-    opacity: 1;
-    transform: translateX(0);
+    display: block; opacity: 1; transform: translateX(0);
   }
 
-  /* ===== ДИНАМІЧНИЙ БЛОК ===== */
-  .dynamic-box {
-    margin-top: 16px;
-    padding: 0 4px;
-  }
+  .dynamic-box { margin-top: 16px; padding: 0 4px; }
   .dynamic-box .card-note {
-    padding: 16px 14px;
-    border-radius: 18px;
+    padding: 16px 14px; border-radius: 18px;
     background: rgba(232,198,122,0.12);
     border: 1px dashed rgba(232,198,122,0.45);
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.55;
-    color: #ffd98a;
-    opacity: 0;
-    transform: translateY(10px);
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 17px; line-height: 1.55; color: #ffd98a;
+    opacity: 0; transform: translateY(10px);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
-  .dynamic-box .card-note.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  body.light .dynamic-box .card-note {
-    background: rgba(184,134,11,0.08);
-    color: #8b6914;
-    border-color: rgba(184,134,11,0.4);
-  }
+  .dynamic-box .card-note.show { opacity: 1; transform: translateY(0); }
 
-  /* ===== ВЕЛИКЕ СЕРЦЕ НА ТРЕТІЙ СТОРІНЦІ ===== */
   .big-heart {
-    font-size: 90px;
-    line-height: 1;
-    margin: 10px auto 18px;
-    display: inline-block;
-    animation: heartBeat 1.4s ease-in-out infinite;
+    font-size: 90px; line-height: 1; margin: 10px auto 18px;
+    display: inline-block; animation: heartBeat 1.4s ease-in-out infinite;
     filter: drop-shadow(0 0 24px rgba(255, 140, 190, 0.8));
   }
   @keyframes heartBeat {
@@ -326,41 +287,33 @@
     60%      { transform: scale(1); }
   }
 
-  /* ===== ПЛАВАЮЧІ КНОПКИ ТЕМИ ТА ЗВУКУ ===== */
-  .theme-toggle, .audio-toggle {
-    position: fixed;
-    top: 16px;
-    z-index: 100;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+  /* ===== КНОПКИ ЗВЕРХУ ===== */
+  .theme-toggle, .audio-toggle, .lang-toggle {
+    position: fixed; top: 16px; z-index: 100;
+    height: 44px; border-radius: 999px;
     border: 1px solid rgba(232,198,122,0.4);
     background: rgba(60,30,60,0.75);
-    color: #ffd98a;
-    font-size: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #ffd98a; font-size: 16px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
     backdrop-filter: blur(10px);
     transition: transform 0.3s ease, background 0.3s ease;
     box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    padding: 0 12px;
   }
-  .theme-toggle { right: 16px; }
-  .audio-toggle { left: 16px; }
-  .theme-toggle:active, .audio-toggle:active { transform: scale(0.9); }
+  .theme-toggle { right: 16px; width: 44px; font-size: 20px; }
+  .audio-toggle { left: 16px; width: 44px; font-size: 20px; }
+  .lang-toggle { right: 68px; }
+  .theme-toggle:active, .audio-toggle:active, .lang-toggle:active { transform: scale(0.9); }
 
-  body.light .theme-toggle, body.light .audio-toggle {
+  body.light .theme-toggle, body.light .audio-toggle, body.light .lang-toggle {
     background: rgba(255,255,255,0.8);
     color: #b8860b;
     border-color: rgba(184,134,11,0.3);
   }
 
   .name-highlight {
-    color: #ffd98a;
-    font-weight: 700;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15em;
+    color: #ffd98a; font-weight: 700;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.15em;
     text-shadow: 0 0 20px rgba(255,217,138,0.6);
   }
   body.light .name-highlight { color: #b8860b; text-shadow: none; }
@@ -368,8 +321,9 @@
 </head>
 <body>
 
-  <button class="theme-toggle" id="themeToggle" title="Тема">☀️</button>
   <button class="audio-toggle" id="audioToggle" title="Музика">🔇</button>
+  <button class="lang-toggle" id="langToggle" title="Мова">UA</button>
+  <button class="theme-toggle" id="themeToggle" title="Тема">☀️</button>
 
   <div class="rays" id="rays"></div>
   <canvas id="dust"></canvas>
@@ -385,28 +339,28 @@
         <img class="photo" id="photo" alt="" src="">
       </div>
 
-      <div class="eyebrow">Happy Birthday</div>
+      <div class="eyebrow" data-i18n="eyebrow">Happy Birthday</div>
       <div class="number">19</div>
       <h1 id="title">З днем народження,<br><em>особлива</em> 🤍</h1>
       <div class="divider"></div>
 
-      <p>Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.</p>
-      <p>Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.</p>
-      <p>Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛</p>
+      <p data-i18n="p1a">Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.</p>
+      <p data-i18n="p1b">Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.</p>
+      <p data-i18n="p1c">Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛</p>
 
-      <div class="signature">з теплом, для тебе ✨</div>
+      <div class="signature" data-i18n="sig1">з теплом, для тебе ✨</div>
 
       <div class="btn-wrap">
         <button class="btn" id="surprise" type="button">Натисни 💫</button>
       </div>
 
       <div class="actions">
-        <button class="mini-btn" id="openLetter">💌 Лист</button>
-        <button class="mini-btn" id="nextPage">Далі →</button>
+        <button class="mini-btn" id="openLetter" data-i18n="letterBtn">💌 Лист</button>
+        <button class="mini-btn" id="nextPage" data-i18n="nextBtn">Далі →</button>
       </div>
 
       <div class="letter" id="letter">
-        <div class="letter-inner" id="letterText">
+        <div class="letter-inner" id="letterText" data-i18n="letterText">
           Дякую, що ти є. Дякую за сміх, за розмови до ранку,
           за підтримку і за те, що поруч. Нехай цей рік буде добрим
           до тебе — ти цього заслуговуєш. 💛
@@ -416,29 +370,26 @@
 
     <!-- ============ ДРУГА ЧАСТИНА ============ -->
     <div class="page-two" id="pageTwo">
-      <div class="eyebrow">Частина 2</div>
-
-      <h2>І ще дещо 💌</h2>
+      <div class="eyebrow" data-i18n="part2">Частина 2</div>
+      <h2 data-i18n="p2title">І ще дещо 💌</h2>
       <div class="divider"></div>
 
-      <p>Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:</p>
+      <p data-i18n="p2a">Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:</p>
+      <p data-i18n="p2b">мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться і сміятися до сліз, і просто мовчати. І це рідкість.</p>
+      <p data-i18n="p2c">Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨</p>
 
-      <p>мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться і сміятися до сліз, і просто мовчати. І це рідкість.</p>
-
-      <p>Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨</p>
-
-      <div class="signature">з теплом і чимось більшим, ніж дружба 🤍</div>
+      <div class="signature" data-i18n="sig2">з теплом і чимось більшим, ніж дружба 🤍</div>
 
       <div class="actions">
-        <button class="mini-btn" id="prevPage">← Назад</button>
-        <button class="mini-btn" id="finalBoom">🎉 Салют</button>
-        <button class="mini-btn" id="nextPageTwo">Фінал ✨</button>
+        <button class="mini-btn" id="prevPage" data-i18n="prevBtn">← Назад</button>
+        <button class="mini-btn" id="finalBoom" data-i18n="boomBtn">🎉 Салют</button>
+        <button class="mini-btn" id="nextPageTwo" data-i18n="finalBtn">Фінал ✨</button>
       </div>
 
       <div class="actions" style="margin-top: 12px;">
-        <button class="mini-btn" id="wishBtn">🎲 Побажання</button>
-        <button class="mini-btn" id="questionBtn">🤫 Питання</button>
-        <button class="mini-btn" id="coffeeBtn">☕ На каву</button>
+        <button class="mini-btn" id="wishBtn" data-i18n="wishBtn">🎲 Побажання</button>
+        <button class="mini-btn" id="questionBtn" data-i18n="qBtn">🤫 Питання</button>
+        <button class="mini-btn" id="coffeeBtn" data-i18n="coffeeBtn">☕ На каву</button>
       </div>
 
       <div id="dynamicBox" class="dynamic-box"></div>
@@ -446,24 +397,20 @@
 
     <!-- ============ ТРЕТЯ ЧАСТИНА ============ -->
     <div class="page-three" id="pageThree">
-      <div class="eyebrow">Фінал</div>
-
+      <div class="eyebrow" data-i18n="finalEyebrow">Фінал</div>
       <div class="big-heart" id="bigHeart">🤍</div>
-
-      <h2>Дякую, що дійшла до кінця 💛</h2>
+      <h2 data-i18n="p3title">Дякую, що дійшла до кінця 💛</h2>
       <div class="divider"></div>
 
-      <p>Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.</p>
+      <p data-i18n="p3a">Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.</p>
+      <p data-i18n="p3b">Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.</p>
+      <p data-i18n="p3c">Нехай 19 буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍</p>
 
-      <p>Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.</p>
-
-      <p>Нехай 19 буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍</p>
-
-      <div class="signature">з теплом і чимось більшим ✨</div>
+      <div class="signature" data-i18n="sig3">з теплом і чимось більшим ✨</div>
 
       <div class="actions">
-        <button class="mini-btn" id="prevPageTwo">← Назад</button>
-        <button class="mini-btn" id="restartBtn">↺ Спочатку</button>
+        <button class="mini-btn" id="prevPageTwo" data-i18n="prevBtn2">← Назад</button>
+        <button class="mini-btn" id="restartBtn" data-i18n="restartBtn">↺ Спочатку</button>
       </div>
     </div>
 
@@ -480,17 +427,125 @@
   const rand = (min, max) => Math.random() * (max - min) + min;
   const COLORS = ['#ff8fb1', '#c084fc', '#ffd98a', '#7dd3fc', '#86efac', '#fda4af', '#ffffff', '#ffb347'];
 
-  /* 1. Ім'я з URL */
-  const params = new URLSearchParams(location.search);
-  const name = params.get('name');
-  if (name && name.trim().length > 0 && name.length < 40) {
-    const safeName = name.trim().replace(/[<>]/g, '');
-    document.getElementById('title').innerHTML =
-      `З днем народження,<br><em class="name-highlight">${safeName}</em> 🤍`;
-    document.title = `З днем народження, ${safeName} ✨`;
+  /* ============================================================
+     0. СЛОВНИК ПЕРЕКЛАДІВ (UA / EN)
+  ============================================================ */
+  const translations = {
+    ua: {
+      docTitle: 'З 19-річчям ✨',
+      titleDefault: 'З днем народження,<br><em>особлива</em> 🤍',
+      titleWithName: (n) => `З днем народження,<br><em class="name-highlight">${n}</em> 🤍`,
+      docTitleName: (n) => `З днем народження, ${n} ✨`,
+      eyebrow: 'Happy Birthday',
+      p1a: 'Нехай цей рік принесе тобі багато <strong>легких днів</strong>, теплих моментів і тих самих митей, коли просто добре на душі.',
+      p1b: 'Бажаю менше зайвої метушні, більше <strong>спокою, натхнення</strong> та приводів для щирої посмішки.',
+      p1c: 'Мені реально дуже цінно наше спілкування — ти особлива, і хочеться, щоб хороших подій у тебе ставало тільки більше. 💛',
+      sig1: 'з теплом, для тебе ✨',
+      surprise: ['Натисни 💫', 'Ще раз 💖', 'Ти чудова ✨', 'З святом! 🎂', 'Обіймаю 🤗'],
+      letterBtn: '💌 Лист',
+      letterBtnClose: '💌 Закрити',
+      nextBtn: 'Далі →',
+      letterText: 'Дякую, що ти є. Дякую за сміх, за розмови до ранку, за підтримку і за те, що поруч. Нехай цей рік буде добрим до тебе — ти цього заслуговуєш. 💛',
+      part2: 'Частина 2',
+      p2title: 'І ще дещо 💌',
+      p2a: 'Ти знаєш, я не дуже вмію гарно писати привітання 😅 Але хочу, щоб ти знала головне:',
+      p2b: 'мені <strong>реально пощастило</strong> з тобою. Ти — людина, з якою хочеться і сміятися до сліз, і просто мовчати. І це рідкість.',
+      p2c: 'Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨',
+      sig2: 'з теплом і чимось більшим, ніж дружба 🤍',
+      prevBtn: '← Назад',
+      boomBtn: '🎉 Салют',
+      finalBtn: 'Фінал ✨',
+      wishBtn: '🎲 Побажання',
+      qBtn: '🤫 Питання',
+      coffeeBtn: '☕ На каву',
+      finalEyebrow: 'Фінал',
+      p3title: 'Дякую, що дійшла до кінця 💛',
+      p3a: 'Ця маленька листівка — лише крихта того, що я хотів би тобі сказати.',
+      p3b: 'Але головне ти вже знаєш: <strong>ти особлива</strong>. І не тільки сьогодні.',
+      p3c: 'Нехай 19 буде роком, який ти згадуватимеш з посмішкою. А я, якщо що, поруч 🤍',
+      sig3: 'з теплом і чимось більшим ✨',
+      prevBtn2: '← Назад',
+      restartBtn: '↺ Спочатку',
+      wishes: [
+        'Щоб у тебе завжди був привід усміхатися (і бажано — мені) 😄',
+        'Більше легких днів... і трохи часу для мене ✨',
+        'Нехай усі плани складаються (особливо ті, що зі мною) 😉',
+        'Нехай цей рік принесе більше сонця, тепла і... несподіваних зустрічей 💫',
+        'Бажаю, щоб у тебе було все, що ти хочеш. А якщо раптом чогось не вистачить — я поруч 🤍'
+      ],
+      qQuestion: `<strong>Питання на засипку:</strong><br>Скільки разів я хотів написати тобі щось тепліше, ніж просто «привіт»?<br><br><span style="opacity: 0.7; font-size: 0.9em;">(натисни ще раз, щоб дізнатися відповідь)</span>`,
+      qAnswer: `<strong>Відповідь:</strong><br>Більше, ніж ти думаєш 🤍`,
+      coffeeNote: `☕ <strong>Пропозиція, від якої важко відмовитися:</strong><br>Давай якось вип’ємо кави? (можна з десертом, можна просто так)<br><br><span style="opacity: 0.8;">Це не просто привід побачитися, якщо що 😉</span>`
+    },
+    en: {
+      docTitle: 'Happy 19th ✨',
+      titleDefault: 'Happy Birthday,<br><em>special one</em> 🤍',
+      titleWithName: (n) => `Happy Birthday,<br><em class="name-highlight">${n}</em> 🤍`,
+      docTitleName: (n) => `Happy Birthday, ${n} ✨`,
+      eyebrow: 'Happy Birthday',
+      p1a: 'May this year bring you lots of <strong>easy days</strong>, warm moments, and those little times when your soul just feels good.',
+      p1b: 'Wishing you less unnecessary rush, more <strong>calm and inspiration</strong>, and reasons for a genuine smile.',
+      p1c: 'I truly value our connection — you are special, and I want only more good things to come your way. 💛',
+      sig1: 'with warmth, for you ✨',
+      surprise: ['Tap me 💫', 'One more 💖', 'You’re amazing ✨', 'Happy bday! 🎂', 'Hugs 🤗'],
+      letterBtn: '💌 Letter',
+      letterBtnClose: '💌 Close',
+      nextBtn: 'Next →',
+      letterText: 'Thank you for being you. Thank you for the laughter, for late-night talks, for the support, and for being there. May this year be kind to you — you deserve it. 💛',
+      part2: 'Part 2',
+      p2title: 'And one more thing 💌',
+      p2a: 'You know, I’m not great at writing wishes 😅 But I want you to know the main thing:',
+      p2b: 'I’m <strong>really lucky</strong> to have you. You’re someone I can laugh with until I cry, and just stay silent with. And that’s rare.',
+      p2c: 'So may this year be just like you: <strong>warm, real, and a little crazy</strong> ✨',
+      sig2: 'with warmth and something more than friendship 🤍',
+      prevBtn: '← Back',
+      boomBtn: '🎉 Fireworks',
+      finalBtn: 'Finale ✨',
+      wishBtn: '🎲 Wish',
+      qBtn: '🤫 Question',
+      coffeeBtn: '☕ Coffee?',
+      finalEyebrow: 'Finale',
+      p3title: 'Thank you for making it to the end 💛',
+      p3a: 'This little card is just a tiny piece of what I’d like to tell you.',
+      p3b: 'But you already know the main thing: <strong>you are special</strong>. And not just today.',
+      p3c: 'May 19 be a year you remember with a smile. And I’m here if anything 🤍',
+      sig3: 'with warmth and something more ✨',
+      prevBtn2: '← Back',
+      restartBtn: '↺ Start over',
+      wishes: [
+        'May you always have a reason to smile (preferably — me) 😄',
+        'More easy days... and a little time for me ✨',
+        'May all your plans work out (especially the ones with me) 😉',
+        'May this year bring more sun, warmth, and... unexpected meetings 💫',
+        'I wish you everything you want. And if something’s missing — I’m here 🤍'
+      ],
+      qQuestion: `<strong>Late-night question:</strong><br>How many times did I want to text you something warmer than just “hey”?<br><br><span style="opacity: 0.7; font-size: 0.9em;">(tap again to see the answer)</span>`,
+      qAnswer: `<strong>Answer:</strong><br>More than you think 🤍`,
+      coffeeNote: `☕ <strong>An offer hard to refuse:</strong><br>Shall we grab coffee sometime? (with dessert, or just like that)<br><br><span style="opacity: 0.8;">It’s not just an excuse to see you, by the way 😉</span>`
+    }
+  };
+
+  let currentLang = localStorage.getItem('bday-lang') || paramsLang() || 'ua';
+
+  function paramsLang() {
+    const p = new URLSearchParams(location.search).get('lang');
+    if (p === 'en' || p === 'ua') return p;
+    return null;
   }
 
-  /* 2. Фото з URL */
+  /* ============================================================
+     1. ІМ'Я З URL
+  ============================================================ */
+  const params = new URLSearchParams(location.search);
+  const name = params.get('name');
+  let safeName = '';
+  if (name && name.trim().length > 0 && name.length < 40) {
+    safeName = name.trim().replace(/[<>]/g, '');
+  }
+
+  /* ============================================================
+     2. ФОТО З URL
+  ============================================================ */
   const photoUrl = params.get('photo');
   if (photoUrl && photoUrl.trim()) {
     const photoWrap = document.getElementById('photoWrap');
@@ -500,7 +555,61 @@
     photoEl.onload = () => { photoWrap.style.display = 'block'; };
   }
 
-  /* 3. Тема */
+  /* ============================================================
+     3. ЗАСТОСУВАННЯ МОВИ
+  ============================================================ */
+  const langToggle = document.getElementById('langToggle');
+  const surpriseBtn = document.getElementById('surprise');
+  let surpriseIndex = 0;
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    localStorage.setItem('bday-lang', lang);
+    const t = translations[lang];
+
+    document.documentElement.lang = lang === 'ua' ? 'uk' : 'en';
+    langToggle.textContent = lang === 'ua' ? 'EN' : 'UA';
+
+    // Заголовок
+    const titleEl = document.getElementById('title');
+    if (safeName) {
+      titleEl.innerHTML = t.titleWithName(safeName);
+      document.title = t.docTitleName(safeName);
+    } else {
+      titleEl.innerHTML = t.titleDefault;
+      document.title = t.docTitle;
+    }
+
+    // Статичні тексти
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.innerHTML = t[key];
+    });
+
+    // Кнопка "Натисни"
+    surpriseBtn.textContent = t.surprise[surpriseIndex % t.surprise.length];
+
+    // Кнопка листа (залежно від стану)
+    const letterBtn = document.getElementById('openLetter');
+    letterBtn.textContent = letterEl.classList.contains('open') ? t.letterBtnClose : t.letterBtn;
+
+    // Якщо відкритий динамічний блок — перерендерити його
+    if (currentNoteType === 'wish') {
+      showNote(pickWish());
+    } else if (currentNoteType === 'question') {
+      showNote(questionOpen ? t.qAnswer : t.qQuestion);
+    } else if (currentNoteType === 'coffee') {
+      showNote(t.coffeeNote);
+    }
+  }
+
+  langToggle.addEventListener('click', () => {
+    applyLanguage(currentLang === 'ua' ? 'en' : 'ua');
+  });
+
+  /* ============================================================
+     4. ТЕМА
+  ============================================================ */
   const themeToggle = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('bday-theme');
   if (savedTheme === 'light') {
@@ -514,7 +623,9 @@
     localStorage.setItem('bday-theme', isLight ? 'light' : 'dark');
   });
 
-  /* 4. Промені */
+  /* ============================================================
+     5. ПРОМЕНІ / ПИЛЮКА / ЗІРКИ / КОНФЕТІ
+  ============================================================ */
   const rays = document.getElementById('rays');
   for (let i = 0; i < 7; i++) {
     const r = document.createElement('span');
@@ -525,15 +636,14 @@
     rays.appendChild(r);
   }
 
-  /* 5. Золота пилюка */
   const dustCanvas = document.getElementById('dust');
   const dctx = dustCanvas.getContext('2d');
   let dust = [];
 
   function initDust() {
-    dustCanvas.width  = innerWidth  * dpr;
+    dustCanvas.width = innerWidth * dpr;
     dustCanvas.height = innerHeight * dpr;
-    dustCanvas.style.width  = innerWidth  + 'px';
+    dustCanvas.style.width = innerWidth + 'px';
     dustCanvas.style.height = innerHeight + 'px';
     dctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     dust = [];
@@ -568,15 +678,14 @@
   }
   drawDust();
 
-  /* 6. Зірки-частинки */
   const pCanvas = document.getElementById('particles');
   const pctx = pCanvas.getContext('2d');
   let particles = [];
 
   function initParticles() {
-    pCanvas.width  = innerWidth  * dpr;
+    pCanvas.width = innerWidth * dpr;
     pCanvas.height = innerHeight * dpr;
-    pCanvas.style.width  = innerWidth  + 'px';
+    pCanvas.style.width = innerWidth + 'px';
     pCanvas.style.height = innerHeight + 'px';
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     particles = [];
@@ -612,15 +721,14 @@
   }
   drawParticles();
 
-  /* 7. Конфеті */
   const cCanvas = document.getElementById('confetti');
   const cctx = cCanvas.getContext('2d');
   let pieces = [];
 
   function resizeConfetti() {
-    cCanvas.width  = innerWidth  * dpr;
+    cCanvas.width = innerWidth * dpr;
     cCanvas.height = innerHeight * dpr;
-    cCanvas.style.width  = innerWidth  + 'px';
+    cCanvas.style.width = innerWidth + 'px';
     cCanvas.style.height = innerHeight + 'px';
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -685,13 +793,14 @@
   }
   loopConfetti();
 
-  /* 8. Авто-салют */
   setTimeout(() => burst(80), 500);
   setTimeout(() => burst(60, innerWidth * 0.18, innerHeight * 0.28), 1000);
   setTimeout(() => burst(60, innerWidth * 0.82, innerHeight * 0.28), 1400);
-  setTimeout(() => burst(50, innerWidth * 0.5,  innerHeight * 0.15), 1900);
+  setTimeout(() => burst(50, innerWidth * 0.5, innerHeight * 0.15), 1900);
 
-  /* 9. Світіння за пальцем */
+  /* ============================================================
+     6. СВІТІННЯ / КНОПКА / ПАРАЛЛАКС / ГІРОСКОП
+  ============================================================ */
   const glowEl = document.getElementById('glow');
   let glowVisible = false;
   function moveGlow(x, y) {
@@ -702,36 +811,31 @@
   addEventListener('pointerdown', e => moveGlow(e.clientX, e.clientY), { passive: true });
   addEventListener('pointerleave', () => { glowEl.style.opacity = '0'; glowVisible = false; });
 
-  /* 10. Кнопка «Натисни» */
-  const btn = document.getElementById('surprise');
-  const labels = ['Натисни 💫', 'Ще раз 💖', 'Ти чудова ✨', 'З святом! 🎂', 'Обіймаю 🤗'];
-  let n = 0;
-  btn.addEventListener('click', (e) => {
+  surpriseBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    const r = btn.getBoundingClientRect();
+    const r = surpriseBtn.getBoundingClientRect();
     burst(140, r.left + r.width / 2, r.top + r.height / 2);
-    n++;
-    btn.textContent = labels[n % labels.length];
+    surpriseIndex++;
+    const t = translations[currentLang];
+    surpriseBtn.textContent = t.surprise[surpriseIndex % t.surprise.length];
     if (navigator.vibrate) navigator.vibrate(15);
   });
 
-  /* 11. Клік у будь-якому місці */
   addEventListener('pointerdown', (e) => {
     if (e.target.closest('#surprise')) return;
     if (e.target.closest('.mini-btn')) return;
     if (e.target.closest('.theme-toggle')) return;
     if (e.target.closest('.audio-toggle')) return;
+    if (e.target.closest('.lang-toggle')) return;
     burst(45, e.clientX, e.clientY);
   });
 
-  /* 12. 3D-параллакс */
   const card = document.getElementById('card');
   let tiltX = 0, tiltY = 0, tx = 0, ty = 0;
   function applyTilt() {
     tiltX += (tx - tiltX) * 0.08;
     tiltY += (ty - tiltY) * 0.08;
-    card.style.transform =
-      `rotateX(${(-tiltY * 4).toFixed(2)}deg) rotateY(${(tiltX * 4).toFixed(2)}deg)`;
+    card.style.transform = `rotateX(${(-tiltY * 4).toFixed(2)}deg) rotateY(${(tiltX * 4).toFixed(2)}deg)`;
     requestAnimationFrame(applyTilt);
   }
   applyTilt();
@@ -741,7 +845,6 @@
     ty = (e.clientY - cy) / cy;
   }, { passive: true });
 
-  /* 13. Гіроскоп */
   function onOrient(e) {
     if (e.gamma == null || e.beta == null) return;
     tx = Math.max(-1, Math.min(1, e.gamma / 30));
@@ -758,15 +861,17 @@
     }
   }, { once: true });
 
-  /* 14. Лист */
+  /* ============================================================
+     7. ЛИСТ / ПЕРЕХОДИ / ДИНАМІЧНІ КНОПКИ
+  ============================================================ */
   const letterBtn = document.getElementById('openLetter');
   const letterEl = document.getElementById('letter');
   letterBtn.addEventListener('click', () => {
     letterEl.classList.toggle('open');
-    letterBtn.textContent = letterEl.classList.contains('open') ? '💌 Закрити' : '💌 Лист';
+    const t = translations[currentLang];
+    letterBtn.textContent = letterEl.classList.contains('open') ? t.letterBtnClose : t.letterBtn;
   });
 
-  /* 15. Перехід на другу частину */
   const nextBtn = document.getElementById('nextPage');
   const prevBtn = document.getElementById('prevPage');
   const pageOne = document.getElementById('pageOne');
@@ -778,7 +883,8 @@
     pageOne.style.display = 'none';
     pageThree.classList.remove('active');
     pageTwo.classList.add('active');
-    if (dynamicBox) dynamicBox.innerHTML = '';
+    dynamicBox.innerHTML = '';
+    currentNoteType = null;
     burst(120, innerWidth * 0.5, innerHeight * 0.3);
     setTimeout(() => burst(90, innerWidth * 0.2, innerHeight * 0.4), 200);
     setTimeout(() => burst(90, innerWidth * 0.8, innerHeight * 0.4), 400);
@@ -796,19 +902,18 @@
   nextBtn.addEventListener('click', showPageTwo);
   prevBtn.addEventListener('click', showPageOne);
 
-  /* 16. Фінальний салют */
-  const finalBtn = document.getElementById('finalBoom');
-  finalBtn.addEventListener('click', () => {
+  document.getElementById('finalBoom').addEventListener('click', () => {
     burst(160, innerWidth * 0.5, innerHeight * 0.35);
     setTimeout(() => burst(120, innerWidth * 0.25, innerHeight * 0.3), 250);
     setTimeout(() => burst(120, innerWidth * 0.75, innerHeight * 0.3), 500);
     if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
   });
 
-  /* 16.5. Інтерактив на другій сторінці */
   const wishBtn = document.getElementById('wishBtn');
   const questionBtn = document.getElementById('questionBtn');
   const coffeeBtn = document.getElementById('coffeeBtn');
+  let currentNoteType = null;
+  let questionOpen = false;
 
   function showNote(text) {
     dynamicBox.innerHTML = '';
@@ -819,52 +924,44 @@
     requestAnimationFrame(() => note.classList.add('show'));
   }
 
-  const wishes = [
-    'Щоб у тебе завжди був привід усміхатися (і бажано — мені) 😄',
-    'Більше легких днів... і трохи часу для мене ✨',
-    'Нехай усі плани складаються (особливо ті, що зі мною) 😉',
-    'Нехай цей рік принесе більше сонця, тепла і... несподіваних зустрічей 💫',
-    'Бажаю, щоб у тебе було все, що ти хочеш. А якщо раптом чогось не вистачить — я поруч 🤍'
-  ];
+  function pickWish() {
+    const t = translations[currentLang];
+    return t.wishes[Math.floor(Math.random() * t.wishes.length)];
+  }
 
   wishBtn.addEventListener('click', () => {
-    const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
-    showNote(randomWish);
+    currentNoteType = 'wish';
+    showNote(pickWish());
     const r = wishBtn.getBoundingClientRect();
     burst(50, r.left + r.width / 2, r.top + r.height / 2);
   });
 
-  let questionOpen = false;
   questionBtn.addEventListener('click', () => {
+    const t = translations[currentLang];
+    currentNoteType = 'question';
     if (!questionOpen) {
       questionOpen = true;
-      showNote(`
-        <strong>Питання на засипку:</strong><br>
-        Скільки разів я хотів написати тобі щось тепліше, ніж просто «привіт»?
-        <br><br>
-        <span style="opacity: 0.7; font-size: 0.9em;">(натисни ще раз, щоб дізнатися відповідь)</span>
-      `);
+      showNote(t.qQuestion);
     } else {
       questionOpen = false;
-      showNote(`<strong>Відповідь:</strong><br>Більше, ніж ти думаєш 🤍`);
+      showNote(t.qAnswer);
       const r = questionBtn.getBoundingClientRect();
       burst(60, r.left + r.width / 2, r.top + r.height / 2);
     }
   });
 
   coffeeBtn.addEventListener('click', () => {
-    showNote(`
-      ☕ <strong>Пропозиція, від якої важко відмовитися:</strong><br>
-      Давай якось вип’ємо кави? (можна з десертом, можна просто так)
-      <br><br>
-      <span style="opacity: 0.8;">Це не просто привід побачитися, якщо що 😉</span>
-    `);
+    const t = translations[currentLang];
+    currentNoteType = 'coffee';
+    showNote(t.coffeeNote);
     const r = coffeeBtn.getBoundingClientRect();
     burst(70, r.left + r.width / 2, r.top + r.height / 2);
     if (navigator.vibrate) navigator.vibrate(20);
   });
 
-  /* 16.6. ПЕРЕХІД НА ТРЕТЮ ЧАСТИНУ */
+  /* ============================================================
+     8. ПЕРЕХІД НА ТРЕТЮ ЧАСТИНУ
+  ============================================================ */
   const nextPageTwoBtn = document.getElementById('nextPageTwo');
   const prevPageTwoBtn = document.getElementById('prevPageTwo');
   const restartBtn = document.getElementById('restartBtn');
@@ -888,7 +985,9 @@
     pageThree.classList.remove('active');
     pageTwo.classList.remove('active');
     pageOne.style.display = 'block';
-    if (dynamicBox) dynamicBox.innerHTML = '';
+    dynamicBox.innerHTML = '';
+    currentNoteType = null;
+    questionOpen = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
     burst(80, innerWidth / 2, innerHeight / 2);
   }
@@ -897,7 +996,9 @@
   prevPageTwoBtn.addEventListener('click', backToPageTwo);
   restartBtn.addEventListener('click', restartCard);
 
-  /* 17. МУЗИКА (mp3 або дзвіночки) */
+  /* ============================================================
+     9. МУЗИКА
+  ============================================================ */
   const audio = document.getElementById('bgAudio');
   const audioBtn = document.getElementById('audioToggle');
   let audioReady = false;
@@ -977,7 +1078,9 @@
     }
   });
 
-  /* 18. Telegram Mini App */
+  /* ============================================================
+     10. TELEGRAM MINI APP + ПЕРШИЙ ЗАПУСК МОВИ
+  ============================================================ */
   if (window.Telegram?.WebApp) {
     const tg = window.Telegram.WebApp;
     tg.ready();
@@ -986,7 +1089,14 @@
       tg.setHeaderColor('#140a18');
       tg.setBackgroundColor('#140a18');
     } catch (err) {}
+    const startParam = tg.initDataUnsafe?.start_param;
+    if (startParam && !safeName) {
+      const clean = startParam.trim().replace(/[<>]/g, '');
+      if (clean.length > 0 && clean.length < 40) safeName = clean;
+    }
   }
+
+  applyLanguage(currentLang);
 </script>
 </body>
 </html>
