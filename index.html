@@ -57,6 +57,7 @@
   body.light .divider { background: linear-gradient(90deg, transparent, #b8860b, transparent); }
   body.light .ray { background: linear-gradient(to bottom, transparent, rgba(200,150,100,0.4), transparent); }
   body.light .letter-inner { background: rgba(184,134,11,0.08); color: #8b6914; }
+  body.light p strong { color: #b8860b; }
 
   /* ===== ПРОМЕНІ ===== */
   .rays { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.5; }
@@ -167,7 +168,6 @@
 
   p { font-size: 15px; line-height: 1.7; color: #d8c8de; margin-bottom: 12px; }
   p strong { color: #ffd98a; }
-  body.light p strong { color: #b8860b; }
 
   .signature {
     margin-top: 18px;
@@ -220,11 +220,11 @@
     display: flex;
     justify-content: center;
     gap: 10px;
-    margin-top: 22px;
+    margin-top: 20px;
     flex-wrap: wrap;
   }
   .mini-btn {
-    padding: 10px 18px;
+    padding: 10px 16px;
     border: 1px solid rgba(232,198,122,0.4);
     border-radius: 999px;
     background: rgba(60,30,60,0.6);
@@ -278,6 +278,35 @@
     display: block;
     opacity: 1;
     transform: translateX(0);
+  }
+
+  /* ===== ДИНАМІЧНИЙ БЛОК НА ДРУГІЙ СТОРІНЦІ ===== */
+  .dynamic-box {
+    margin-top: 16px;
+    padding: 0 4px;
+  }
+  .dynamic-box .card-note {
+    padding: 16px 14px;
+    border-radius: 18px;
+    background: rgba(232,198,122,0.12);
+    border: 1px dashed rgba(232,198,122,0.45);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.55;
+    color: #ffd98a;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .dynamic-box .card-note.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  body.light .dynamic-box .card-note {
+    background: rgba(184,134,11,0.08);
+    color: #8b6914;
+    border-color: rgba(184,134,11,0.4);
   }
 
   /* ===== ПЛАВАЮЧІ КНОПКИ ТЕМИ ТА ЗВУКУ ===== */
@@ -381,12 +410,20 @@
 
       <p>Тож нехай цей рік буде таким, як ти сама: <strong>теплим, справжнім і трохи божевільним</strong> ✨</p>
 
-      <div class="signature"> з теплом, який трохи більший, ніж просто дружній ✨ 🤍</div>
+      <div class="signature">з теплом і чимось більшим, ніж дружба 🤍</div>
 
       <div class="actions">
         <button class="mini-btn" id="prevPage">← Назад</button>
         <button class="mini-btn" id="finalBoom">🎉 Салют</button>
       </div>
+
+      <div class="actions" style="margin-top: 12px;">
+        <button class="mini-btn" id="wishBtn">🎲 Побажання</button>
+        <button class="mini-btn" id="questionBtn">🤫 Питання</button>
+        <button class="mini-btn" id="coffeeBtn">☕ На каву</button>
+      </div>
+
+      <div id="dynamicBox" class="dynamic-box"></div>
     </div>
 
   </main>
@@ -626,7 +663,7 @@
 
   /* 10. Кнопка «Натисни» */
   const btn = document.getElementById('surprise');
-  const labels = ['Натисни 💫', 'Ще раз 💖', 'Ти чудова ✨', 'З святом! 🎂', 'Обіймаю 🤗' , 'в тебе прекрасні очі👀😛'];
+  const labels = ['Натисни 💫', 'Ще раз 💖', 'Ти чудова ✨', 'З святом! 🎂', 'Обіймаю 🤗'];
   let n = 0;
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -697,6 +734,7 @@
   function showPageTwo() {
     pageOne.style.display = 'none';
     pageTwo.classList.add('active');
+    dynamicBox.innerHTML = ''; // скидаємо блок при переході
     burst(120, innerWidth * 0.5, innerHeight * 0.3);
     setTimeout(() => burst(90, innerWidth * 0.2, innerHeight * 0.4), 200);
     setTimeout(() => burst(90, innerWidth * 0.8, innerHeight * 0.4), 400);
@@ -720,6 +758,66 @@
     setTimeout(() => burst(120, innerWidth * 0.25, innerHeight * 0.3), 250);
     setTimeout(() => burst(120, innerWidth * 0.75, innerHeight * 0.3), 500);
     if (navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  });
+
+  /* 16.5. Інтерактив на другій сторінці */
+  const dynamicBox = document.getElementById('dynamicBox');
+  const wishBtn = document.getElementById('wishBtn');
+  const questionBtn = document.getElementById('questionBtn');
+  const coffeeBtn = document.getElementById('coffeeBtn');
+
+  function showNote(text) {
+    dynamicBox.innerHTML = '';
+    const note = document.createElement('div');
+    note.className = 'card-note';
+    note.innerHTML = text;
+    dynamicBox.appendChild(note);
+    requestAnimationFrame(() => note.classList.add('show'));
+  }
+
+  const wishes = [
+    'Щоб у тебе завжди був привід усміхатися (і бажано — мені) 😄',
+    'Більше легких днів... і трохи часу для мене ✨',
+    'Нехай усі плани складаються (особливо ті, що зі мною) 😉',
+    'Нехай цей рік принесе більше сонця, тепла і... несподіваних зустрічей 💫',
+    'Бажаю, щоб у тебе було все, що ти хочеш. А якщо раптом чогось не вистачить — я поруч 🤍'
+  ];
+
+  wishBtn.addEventListener('click', () => {
+    const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+    showNote(randomWish);
+    const r = wishBtn.getBoundingClientRect();
+    burst(50, r.left + r.width / 2, r.top + r.height / 2);
+  });
+
+  let questionOpen = false;
+  questionBtn.addEventListener('click', () => {
+    if (!questionOpen) {
+      questionOpen = true;
+      showNote(`
+        <strong>Питання на засипку:</strong><br>
+        Скільки разів я хотів написати тобі щось тепліше, ніж просто «привіт»?
+        <br><br>
+        <span style="opacity: 0.7; font-size: 0.9em;">(натисни ще раз, щоб дізнатися відповідь)</span>
+      `);
+    } else {
+      questionOpen = false;
+      showNote(`<strong>Відповідь:</strong><br>Більше, ніж ти думаєш 🤍`);
+      const r = questionBtn.getBoundingClientRect();
+      burst(60, r.left + r.width / 2, r.top + r.height / 2);
+    }
+  });
+
+  coffeeBtn.addEventListener('click', () => {
+    showNote(`
+      ☕ <strong>Пропозиція, від якої важко відмовитися:</strong><br>
+      Давай якось вип’ємо кави? (можна з десертом, можна просто так)
+      <br><br>
+      <span style="opacity: 0.8;">Це не просто привід побачитися, якщо що 😉</span>
+    `);
+    const r = coffeeBtn.getBoundingClientRect();
+    burst(70, r.left + r.width / 2, r.top + r.height / 2);
+    if (navigator.vibrate) navigator.vibrate(20);
   });
 
   /* 17. МУЗИКА (mp3 або дзвіночки) */
